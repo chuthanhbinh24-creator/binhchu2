@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chúc Mừng 8-3</title>
+    <title>Mừng Ngày Quốc Tế Phụ Nữ 8-3</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -12,22 +12,56 @@
             font-family: 'Quicksand', sans-serif;
             margin: 0;
             overflow: hidden;
+            background-color: #fff1f2;
         }
         .dancing-font {
             font-family: 'Dancing Script', cursive;
+        }
+        
+        /* Hiệu ứng hoa hồng thuần CSS */
+        @keyframes sway-left {
+          0%, 100% { transform: rotate(-40deg) scale(1); }
+          50% { transform: rotate(-25deg) scale(1.05); }
+        }
+        @keyframes sway-right {
+          0%, 100% { transform: rotate(40deg) scale(1); }
+          50% { transform: rotate(25deg) scale(1.05); }
+        }
+        @keyframes float {
+          0%, 100% { transform: translateY(0) rotate(0deg); }
+          50% { transform: translateY(-8px) rotate(1deg); }
+        }
+        @keyframes fade-up {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-sway-left { animation: sway-left 4s ease-in-out infinite; }
+        .animate-sway-right { animation: sway-right 4.5s ease-in-out infinite; }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .animate-fade-up { animation: fade-up 1.5s ease-out forwards; }
+        
+        .rose-bloom .petal-outer { opacity: 0.4; transform: scale(1.1); }
+        .rose-bloom .petal-1-left { transform: rotate(45deg) scale(1); }
+        .rose-bloom .petal-1-right { transform: rotate(-45deg) scale(1); }
+        .rose-bloom .petal-2-left { transform: rotate(12deg) scale(1); }
+        .rose-bloom .petal-2-right { transform: rotate(-12deg) scale(1); }
+        .rose-bloom .sparkles { opacity: 1 !important; }
+
+        .clip-path-triangle {
+          clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
         }
     </style>
 <script type="importmap">
 {
   "imports": {
     "react/": "https://esm.sh/react@^19.2.4/",
-    "react": "https://esm.sh/react@^19.2.4",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.4/"
+    "react": "https://esm.sh/react@^19.2.4"
   }
 }
 </script>
 </head>
 <body>
     <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
 </body>
 </html>
